@@ -18,3 +18,22 @@ updates:
         applies-to: "version-updates"
         patterns:
           - "*"
+  # Base images in the Dockerfile, weekly; major updates in their own grouped pull request.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      docker-images:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      docker-images-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+    commit-message:
+      prefix: "build"
